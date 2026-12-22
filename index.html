@@ -28,10 +28,12 @@ a{color:inherit}img{max-width:100%}
 .hero p{font-size:clamp(18px,2vw,21px);max-width:38em;margin-top:14px}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .links .o{background:none;color:#fff;box-shadow:inset 0 0 0 2px #7fa397}
-.scene{display:block;width:calc(100% + 2*max(5vw,18px));margin:clamp(18px,3vw,36px) calc(-1*max(5vw,18px)) 0;height:clamp(270px,40vw,470px)}
-.scene .bar{transform-box:fill-box;transform-origin:bottom;animation:up 1.4s ease-out}
+.scene{display:block;width:calc(100% + 2*max(5vw,18px));margin:clamp(18px,3vw,36px) calc(-1*max(5vw,18px)) 0;height:clamp(240px,40vw,470px);overflow:visible}
+.scene .bar{transform-box:fill-box;transform-origin:bottom;animation:up 5s ease-in-out infinite backwards}
+.scene .bar:nth-child(2){animation-delay:.2s}.scene .bar:nth-child(3){animation-delay:.4s}.scene .bar:nth-child(4){animation-delay:.6s}
 .scene .steam{animation:steam 3.5s ease-in-out infinite alternate}
-@keyframes up{from{transform:scaleY(.05)}}@keyframes steam{to{transform:translateY(-7px)}}
+@keyframes up{0%,100%{transform:scaleY(.12)}30%,80%{transform:scaleY(1)}}@keyframes steam{to{transform:translateY(-7px)}}
+@media(max-width:600px){.scene{width:196vw;height:76.8vw;margin-left:calc(-48vw - max(5vw,18px));margin-right:0}.scene .win,.scene .papers{display:none}.scene .shelf{transform:translate(-264px,-36px)}.scene .mug{transform:translateX(-204px)}}
 </style>
 <header class="hero"><div class="in">
 <h1>Mamta Makhija</h1>
@@ -42,18 +44,18 @@ a{color:inherit}img{max-width:100%}
 <a class="btn o" href="https://drive.google.com/drive/folders/1Z-i4FW_ak3eJMzBnkHnUhT7o9qPyJSeJ">Certificates</a>
 <a class="btn o" href="https://www.linkedin.com/in/mamtamakhija">LinkedIn</a>
 </nav></div>
-<svg class="scene" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg class="scene" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc9e8"/><stop offset="1" stop-color="#fbe3b4"/></linearGradient>
 <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9724a"/><stop offset="1" stop-color="#8b5a38"/></linearGradient>
 <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8" stop-opacity=".6"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></linearGradient>
 </defs>
 <!-- window -->
-<g><rect x="60" y="20" width="270" height="250" fill="#e9e4d8"/><rect x="74" y="34" width="242" height="222" fill="url(#sky)"/>
+<g class="win"><rect x="60" y="20" width="270" height="250" fill="#e9e4d8"/><rect x="74" y="34" width="242" height="222" fill="url(#sky)"/>
 <path d="M74 210h30v-46h34v30h26v-66h38v82h22v-52h40v36h52v62H74z" fill="#6f97a8"/><path d="M74 232h44v-34h36v20h52v-40h30v44h80v34H74z" fill="#4d7686"/>
 <path d="M191 34v222M74 140h242" stroke="#e9e4d8" stroke-width="9"/><rect x="48" y="268" width="294" height="14" fill="#cfc8b8"/></g>
 <!-- shelf and binders -->
-<g><rect x="764" y="206" width="392" height="16" fill="#8b5a38"/><rect x="764" y="222" width="392" height="8" fill="#5f3a22"/>
+<g class="shelf"><rect x="764" y="206" width="392" height="16" fill="#8b5a38"/><rect x="764" y="222" width="392" height="8" fill="#5f3a22"/>
 <g font-family="IBM Plex Sans Condensed,Arial Narrow,Arial" font-weight="700" font-size="18" text-anchor="middle" fill="#1c2422">
 <g><rect x="772" y="58" width="40" height="148" fill="#b7301f"/><rect x="806" y="58" width="6" height="148" fill="#8d2114"/><rect x="778" y="76" width="24" height="80" fill="#fff"/><text transform="translate(796 116) rotate(-90)">P2P</text><circle cx="790" cy="182" r="7" fill="#5e150c"/></g>
 <g><rect x="815" y="46" width="40" height="160" fill="#f2d894"/><rect x="849" y="46" width="6" height="160" fill="#cfae5c"/><rect x="821" y="64" width="24" height="80" fill="#fff"/><text transform="translate(839 104) rotate(-90)">O2C</text><circle cx="833" cy="182" r="7" fill="#8d7131"/></g>
@@ -65,7 +67,7 @@ a{color:inherit}img{max-width:100%}
 <g transform="rotate(9 1096 206)"><rect x="1078" y="62" width="40" height="144" fill="#b7301f"/><rect x="1112" y="62" width="6" height="144" fill="#8d2114"/><rect x="1084" y="78" width="24" height="80" fill="#fff"/><text transform="translate(1102 118) rotate(-90)">IFC</text></g>
 </g></g>
 <!-- desk -->
-<rect y="372" width="1200" height="64" fill="url(#top)"/><rect y="436" width="1200" height="34" fill="#5f3a22"/><path d="M0 390h420M560 402h640M120 420h500" stroke="#7a4c2e" stroke-width="2" opacity=".6"/>
+<rect x="-2400" y="372" width="6000" height="64" fill="url(#top)"/><rect x="-2400" y="436" width="6000" height="35" fill="#5f3a22"/><path d="M0 390h420M560 402h640M120 420h500" stroke="#7a4c2e" stroke-width="2" opacity=".6"/>
 <!-- lamp -->
 <path d="M352 214l116 0 44 158H300z" fill="url(#lit)"/><path d="M396 390V210q0-60 46-74" fill="none" stroke="#d9a441" stroke-width="9"/><path d="M352 214q6-62 58-62t58 62z" fill="#d9a441"/><path d="M430 156q34 12 38 58h-22q0-36-16-58z" fill="#b07f27"/><ellipse cx="396" cy="392" rx="46" ry="9" fill="#b07f27"/>
 <!-- laptop -->
@@ -75,8 +77,8 @@ a{color:inherit}img{max-width:100%}
 <g stroke="#a9b2af" stroke-width="6"><path d="M656 280h66M656 300h48M656 320h60M656 340h40"/></g><path d="M652 246l10 10 18-20" fill="none" stroke="#1d4a3f" stroke-width="6"/>
 <path d="M446 386h332l18 14q0 6-8 6H436q-8 0-8-6z" fill="#cfd4d2"/><rect x="572" y="386" width="80" height="6" fill="#98a19e"/>
 <!-- papers, mug, plant -->
-<g><path d="M812 398l150-6 26 18-164 8z" fill="#d8d2c4"/><path d="M806 390l152-6 24 18-164 8z" fill="#fff"/><path d="M838 393l98-4M846 400l70-3" stroke="#a9b2af" stroke-width="3"/><path d="M930 372l44 26" stroke="#b7301f" stroke-width="7" stroke-linecap="round"/></g>
-<g><path d="M1026 342h58v44q0 12-12 12h-34q-12 0-12-12z" fill="#fff"/><path d="M1068 342h16v44q0 12-12 12h-8q6-20 4-56z" fill="#d8d2c4"/><path d="M1084 352q22 0 20 18t-20 16" fill="none" stroke="#fff" stroke-width="8"/><ellipse cx="1055" cy="342" rx="29" ry="6" fill="#6b3f22"/><path class="steam" d="M1046 328q-8-12 0-22t0-20M1064 328q-8-12 0-22" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/></g>
+<g class="papers"><path d="M812 398l150-6 26 18-164 8z" fill="#d8d2c4"/><path d="M806 390l152-6 24 18-164 8z" fill="#fff"/><path d="M838 393l98-4M846 400l70-3" stroke="#a9b2af" stroke-width="3"/><path d="M930 372l44 26" stroke="#b7301f" stroke-width="7" stroke-linecap="round"/></g>
+<g class="mug"><path d="M1026 342h58v44q0 12-12 12h-34q-12 0-12-12z" fill="#fff"/><path d="M1068 342h16v44q0 12-12 12h-8q6-20 4-56z" fill="#d8d2c4"/><path d="M1084 352q22 0 20 18t-20 16" fill="none" stroke="#fff" stroke-width="8"/><ellipse cx="1055" cy="342" rx="29" ry="6" fill="#6b3f22"/><path class="steam" d="M1046 328q-8-12 0-22t0-20M1064 328q-8-12 0-22" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/></g>
 <g><path d="M176 370q-60-40-70-104 48 20 72 84 0-70 22-112 30 50 0 114 26-50 74-60-14 60-82 80z" fill="#3f8a5b"/><path d="M200 238q30 50 0 114l-10 18q-4-80 10-132z" fill="#2c6b45"/><path d="M146 346h84l-10 62h-64z" fill="#c9683c"/><path d="M206 346h24l-10 62h-20z" fill="#a14f2b"/><rect x="140" y="338" width="96" height="14" fill="#d9794b"/></g>
 </svg></header>
 
